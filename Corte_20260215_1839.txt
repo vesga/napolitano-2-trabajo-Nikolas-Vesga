@@ -1,0 +1,14 @@
+      NAPOLITANO RESTAURANTE
+        CORTE DE CAJA DIARIO
+----------------------------------
+Fecha:   15/02/2026 18:39
+Cajero:  CAJERO
+----------------------------------
+Ventas:  $135660,00
+Base:    $100,00
+----------------------------------
+SISTEMA: $135760,00
+FISICO:  $100,00
+DIFER.:  $-135660,00
+----------------------------------
+      CIERRE FINALIZADO OK

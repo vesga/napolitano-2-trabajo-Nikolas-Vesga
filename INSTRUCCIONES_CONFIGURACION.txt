@@ -1,0 +1,78 @@
+============================================================
+  NAPOLITANO POS - Instrucciones de Configuracion
+============================================================
+
+PASO 1: DESCARGAR MYSQL CONNECTOR
+-----------------------------------
+1. Ve a: https://dev.mysql.com/downloads/connector/j/
+2. Descarga "mysql-connector-j-9.1.0.jar" (Platform Independent, ZIP)
+3. Extrae el .jar y copialo a la carpeta:
+   Napolitano 2/lib/mysql-connector-j-9.1.0.jar
+
+   ALTERNATIVA en NetBeans:
+   - Click derecho en el proyecto > Properties > Libraries
+   - Add JAR/Folder > Selecciona el .jar descargado
+
+
+PASO 2: CONFIGURAR XAMPP
+-----------------------------------
+1. Abre XAMPP Control Panel
+2. Inicia "Apache" y "MySQL"
+3. Ve a phpMyAdmin: http://localhost/phpmyadmin
+
+
+PASO 3: CREAR LA BASE DE DATOS
+-----------------------------------
+1. En phpMyAdmin, click en "SQL" (pestaña superior)
+2. Copia TODO el contenido del archivo: napolitano_db.sql
+3. Pegalo en el campo SQL y click "Continuar"
+4. Listo! La base de datos "napolitano_pos" se creara automaticamente
+
+
+PASO 4: EJECUTAR EL PROYECTO
+-----------------------------------
+1. Abre el proyecto en NetBeans
+2. Asegurate que la libreria MySQL aparece en Libraries
+   (Si no aparece: Click derecho > Properties > Libraries > Add JAR)
+3. Click en Run (F6) o click derecho > Run
+
+
+CREDENCIALES POR DEFECTO
+-----------------------------------
+  admin  / 1234   (Administrador - acceso total)
+  mesero / 1111   (Mesero - acceso limitado)
+  cajero / 2222   (Cajero - acceso limitado)
+
+
+CONFIGURACION DE CONEXION
+-----------------------------------
+Si tu MySQL usa un puerto o credenciales diferentes,
+edita el archivo: src/modelo/ConexionDB.java
+
+  URL  = jdbc:mysql://localhost:3306/napolitano_pos
+  USER = root
+  PASS = (vacio por defecto en XAMPP)
+
+
+ESTRUCTURA DEL PROYECTO
+-----------------------------------
+src/
+  Napolitano/Main.java       -> Punto de entrada
+  modelo/                     -> Clases del modelo (entidades)
+    ConexionDB.java           -> Conexion a MySQL
+    Usuario.java, Producto.java, Mesa.java, Cuenta.java, Item.java, Categoria.java
+  dao/                        -> Data Access Objects (CRUD con BD)
+    UsuarioDAO.java, ProductoDAO.java, MesaDAO.java, CuentaDAO.java, CategoriaDAO.java
+  vista/                      -> Interfaces graficas (Swing)
+    EstiloUI.java             -> Estilos y colores del tema
+    LoginFrame.java           -> Pantalla de login
+    MenuPrincipal.java        -> Menu principal con dashboard
+    MesasFrame.java           -> Gestion de mesas
+    ProductosFrame.java       -> Gestion de productos/menu
+    CuentasFrame.java         -> Gestion de cuentas (POS)
+    FacturacionFrame.java     -> Historial de facturas
+    ReportesFrame.java        -> Reportes y estadisticas
+    UsuariosFrame.java        -> Gestion de usuarios (solo admin)
+
+napolitano_db.sql             -> Script SQL para crear la BD
+lib/                          -> Libreria MySQL Connector
